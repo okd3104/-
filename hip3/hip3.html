@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>HIP3（ヒップスリー）エクササイズ</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9eaec; }
+  body {
+    font-family: "IPAexGothic", "IPAGothic", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+    color: #23262b; font-size: 8.2pt; line-height: 1.45;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm; margin: 0 auto; background: #fff;
+    padding: 9mm 10mm 7mm; display: flex; flex-direction: column; gap: 2.6mm;
+    overflow: hidden;
+  }
+  @media screen { .page { margin: 8mm auto; box-shadow: 0 2px 12px rgba(0,0,0,.15); } }
+
+  /* header */
+  header { display: flex; align-items: flex-end; justify-content: space-between;
+           border-bottom: 2.2px solid #2e3a59; padding-bottom: 2.2mm; }
+  header h1 { font-size: 20pt; line-height: 1.15; color: #2e3a59; letter-spacing: .02em; }
+  header h1 small { font-size: 11pt; font-weight: normal; margin-left: 2mm; color: #5a6478; }
+  header p.lead { font-size: 9.6pt; color: #2e3a59; margin-top: 1mm; }
+  header .tag { text-align: right; font-size: 7.6pt; color: #5a6478; line-height: 1.4; }
+  header .tag b { display: inline-block; background: #7b74c9; color: #fff; padding: .4mm 2.4mm;
+                  border-radius: 1mm; font-size: 8pt; margin-bottom: .8mm; }
+
+  /* top row */
+  .top { display: grid; grid-template-columns: 1.08fr 1fr; gap: 3.2mm; }
+  .box { border: 1px solid #cfd3dc; border-radius: 2mm; padding: 2.4mm 3mm; }
+  .box h2 { font-size: 10pt; color: #2e3a59; margin-bottom: 1.2mm; display: flex; align-items: center; gap: 1.6mm; }
+  .box h2::before { content: ""; width: 1.2mm; height: 4mm; background: #7b74c9; border-radius: .4mm; }
+  .profile .name { font-size: 12pt; font-weight: bold; }
+  .profile .name span { font-size: 8pt; font-weight: normal; color: #5a6478; margin-left: 1.5mm; }
+  .profile ul, .concept ul, .caution ul { list-style: none; }
+  .profile li, .concept li, .caution li { padding-left: 3mm; position: relative; }
+  .profile li::before, .concept li::before, .caution li::before {
+    content: "・"; position: absolute; left: -.6mm; color: #7b74c9; font-weight: bold; }
+  .profile .lbl { display: inline-block; min-width: 11mm; color: #7b74c9; font-weight: bold; }
+  .concept { background: #f4f3fc; border-color: #d9d6f2; }
+  .concept .key { font-size: 9.4pt; font-weight: bold; color: #2e3a59; margin-bottom: 1mm; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4mm; margin-top: 1.4mm; }
+  .trio div { background: #fff; border: 1px solid #d9d6f2; border-radius: 1.4mm; text-align: center;
+              padding: 1mm .5mm; font-size: 7.6pt; line-height: 1.3; }
+  .trio b { display: block; font-size: 8pt; white-space: nowrap; color: #2e3a59; }
+
+  /* exercises */
+  .ex { border: 1px solid #cfd3dc; border-radius: 2mm; overflow: hidden; flex-shrink: 0; }
+  .ex-head { display: flex; align-items: center; gap: 2.4mm; background: #2e3a59; color: #fff; padding: 1.2mm 3mm; }
+  .ex-head .no { background: #fff; color: #2e3a59; font-weight: bold; border-radius: 50%;
+                 width: 5.6mm; height: 5.6mm; display: grid; place-items: center; font-size: 9pt; }
+  .ex-head h3 { font-size: 11pt; letter-spacing: .03em; }
+  .ex-head .en { font-size: 7.6pt; opacity: .8; }
+  .ex-head .theme { margin-left: auto; font-size: 8pt; background: #7b74c9; padding: .3mm 2.2mm; border-radius: 1mm; }
+  .ex-body { display: grid; gap: 3mm; padding: 2mm 3mm; align-items: start; }
+  .ex-body.two { grid-template-columns: 70mm 1fr; }
+  .ex-body.three { grid-template-columns: 104mm 1fr; }
+  .three .txt.cols { display: block; }
+  .photos { display: grid; gap: 1.6mm; }
+  .two .photos { grid-template-columns: 1fr 1fr; }
+  .three .photos { grid-template-columns: 1fr 1fr 1fr; }
+  figure { position: relative; }
+  figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1.2mm; display: block; }
+  figcaption { font-size: 7pt; color: #5a6478; text-align: center; margin-top: .5mm; line-height: 1.3; }
+  figure .step { position: absolute; top: 1mm; left: 1mm; background: rgba(46,58,89,.88); color: #fff;
+                 font-size: 7pt; font-weight: bold; padding: .1mm 1.4mm; border-radius: .8mm; }
+  .txt h4 { font-size: 8.4pt; color: #7b74c9; margin: 0 0 .4mm; }
+  .txt h4 + ol, .txt h4 + ul { margin-bottom: 1mm; }
+  .txt.cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3mm; }
+  .ex-head .reps { font-size: 7.6pt; opacity: .9; margin-left: 2mm; }
+  .txt ol { padding-left: 4mm; }
+  .txt ul.aim { list-style: none; }
+  .txt ul.aim li { padding-left: 3.4mm; position: relative; }
+  .txt ul.aim li::before { content: "▶"; position: absolute; left: 0; font-size: 6pt; top: .9mm; color: #2e3a59; }
+  
+
+  /* footer */
+  .caution { background: #fff7ed; border-color: #f0d6b4; }
+  .caution h2::before { background: #e08a2e; }
+  .caution ul { columns: 2; column-gap: 5mm; }
+  footer { margin-top: auto; font-size: 6.4pt; color: #7a8292; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>HIP3<small>ヒップスリー</small></h1>
+      <p class="lead">股関節を「鍛える」より「本来あるべき位置で安定させる」── 3つの基本エクササイズ</p>
+    </div>
+    <div class="tag"><b>セルフエクササイズ資料</b><br>股関節痛・腰痛のある方の<br>インナーマッスル強化に</div>
+  </header>
+
+  <section class="top">
+    <div class="box profile">
+      <h2>考案者　宇都宮 啓 先生</h2>
+      <p class="name">宇都宮 啓<span>（うつのみや はじめ／股関節博士 Dr. Jimmy）</span></p>
+      <ul>
+        <li><span class="lbl">専門</span>股関節を専門とする整形外科医。股関節鏡視下手術（最小侵襲での股関節唇修復術など）を得意とする</li>
+        <li><span class="lbl">経歴</span>産業医科大学若松病院 助教／米国 Steadman Philippon Research Institute 在籍／東京スポーツ&amp;整形外科クリニック（〜2024）など。現在は東京スポーツ医学研究所 CEO・主席研究員とされ、各地のクリニックで股関節専門外来を担当</li>
+        <li><span class="lbl">資格</span>医学博士／日本整形外科学会 専門医／日本スポーツ協会 公認スポーツドクター／日本股関節学会 股関節鏡技術認定医</li>
+        <li><span class="lbl">発信</span>YouTube「股関節博士 Dr. Jimmy」（2023年〜）。著書『股関節の痛みと悩みが消える本』『変形性股関節症と診断されたあなたへ』（「不安定型／安定型」に着目したJimmy分類を紹介）</li>
+      </ul>
+    </div>
+    <div class="box concept">
+      <h2>HIP3 とは</h2>
+      <p class="key">宇都宮先生が外来で勧める、股関節のための3種目セット</p>
+      <ul>
+        <li>筋肉を単に鍛えるのではなく、<b>股関節を本来あるべき位置に安定させる</b>ことが目的</li>
+        <li>股関節に負担をかけずに、<b>体幹・股関節のインナーマッスル</b>を無理なく強化できる</li>
+        <li>1つの筋肉だけを極端に鍛えると、アウター／インナーのアンバランスが助長され<b>運動連鎖が崩れる</b>おそれがある──だから全身を連動させる3種目で構成</li>
+      </ul>
+      <div class="trio">
+        <div><b>サイドツイスト</b>ほぐす・整える</div>
+        <div><b>バード&amp;ドッグ</b>安定させる</div>
+        <div><b>ゲットアップクロス</b>つなげる</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="ex">
+    <div class="ex-head"><span class="no">1</span><h3>サイドツイスト</h3><span class="en">Side Twist</span><span class="theme">胸郭の回旋 × 骨盤の固定</span><span class="reps">回数：＿＿回 × ＿＿セット（左右）</span></div>
+    <div class="ex-body two">
+      <div class="photos">
+        <figure><span class="step">①</span><img src="img/1.jpg" alt="横向きで膝と股関節を曲げ、両腕で体を抱えて丸くなった姿勢"><figcaption>横向き・膝を曲げて体を丸める</figcaption></figure>
+        <figure><span class="step">②</span><img src="img/2.jpg" alt="横向きのまま上側の腕を頭上へ開き、胸を天井へ向けて上体をひねった姿勢"><figcaption>上の腕を開き、胸を天井へひねる</figcaption></figure>
+      </div>
+      <div class="txt cols"><div>
+        <h4>方法</h4>
+        <ol>
+          <li>横向きに寝て股関節・膝を曲げ、上側の膝の下にクッションを置く。頭は枕へ</li>
+          <li>両腕で体を抱えるように丸くなり、背中・お尻をゆるめる</li>
+          <li>膝の位置を保ったまま上側の腕を頭上へ開き、胸を天井へ向けて上体をひねる。息を吐きながらゆっくり戻す</li>
+        </ol></div><div>
+        <h4>狙い</h4>
+        <ul class="aim">
+          <li>膝と骨盤を固定し、<b>胸椎・胸郭の回旋</b>を引き出す（腰でひねる代償を防ぐ）</li>
+          <li>体幹〜股関節まわりの過剰な緊張をゆるめ、次の種目の準備をする</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="ex">
+    <div class="ex-head"><span class="no">2</span><h3>バード&amp;ドッグ</h3><span class="en">Bird &amp; Dog</span><span class="theme">体幹 × 股関節インナーの同時強化</span><span class="reps">回数：＿＿回 × ＿＿セット（左右）</span></div>
+    <div class="ex-body three">
+      <div class="photos">
+        <figure><span class="step">①</span><img src="img/3.jpg" alt="四つ這いで背中を丸めた姿勢"><figcaption>四つ這いで背中を丸める</figcaption></figure>
+        <figure><span class="step">②</span><img src="img/4.jpg" alt="四つ這いで背中をまっすぐ〜軽く反らせ前を見る姿勢"><figcaption>背中を伸ばし骨盤を起こす</figcaption></figure>
+        <figure><span class="step">③</span><img src="img/5.jpg" alt="四つ這いから対角の手と脚を伸ばした姿勢"><figcaption>対角の手と脚を伸ばす</figcaption></figure>
+      </div>
+      <div class="txt cols"><div>
+        <h4>方法</h4>
+        <ol>
+          <li>肩の下に手、股関節の下に膝をついて四つ這い</li>
+          <li>背中を丸める⇔伸ばすをゆっくり繰り返し、骨盤の動きを確認</li>
+          <li>背中をまっすぐに保ったまま、片手と反対側の脚を水平まで伸ばして保持</li>
+        </ol></div><div>
+        <h4>狙い</h4>
+        <ul class="aim">
+          <li><b>体幹と股関節のインナーマッスル</b>を同時に働かせ、骨頭を安定させる</li>
+          <li>腰を反らさず、お尻の筋肉で脚を伸ばす感覚をつかむ</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="ex">
+    <div class="ex-head"><span class="no">3</span><h3>ゲットアップクロス</h3><span class="en">Get-up Cross</span><span class="theme">対角線上の連動性</span><span class="reps">回数：＿＿回 × ＿＿セット（左右）</span></div>
+    <div class="ex-body two">
+      <div class="photos">
+        <figure><span class="step">①</span><img src="img/6.jpg" alt="仰向けで膝を立て、片腕を天井へ伸ばした姿勢"><figcaption>仰向け・膝を立て片腕を天井へ</figcaption></figure>
+        <figure><span class="step">②</span><img src="img/7.jpg" alt="仰向けから上体を起こし、伸ばした手を反対側の膝の外へ向けてひねった姿勢"><figcaption>上体を起こし反対の膝へひねる</figcaption></figure>
+      </div>
+      <div class="txt cols"><div>
+        <h4>方法</h4>
+        <ol>
+          <li>仰向けで両膝を立て、片手はお腹に、もう一方の腕を天井へ伸ばす</li>
+          <li>息を吐きながら頭・肩を持ち上げ、伸ばした手を反対側の膝の外へ向けて上体をひねる</li>
+          <li>ゆっくり元に戻す。反動は使わない</li>
+        </ol></div><div>
+        <h4>狙い</h4>
+        <ul class="aim">
+          <li>腹斜筋を中心に、<b>肩〜体幹〜反対側の股関節</b>を対角線でつなげる</li>
+          <li>起き上がり動作など日常の動きの中で股関節が安定して使えるようにする</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="box caution">
+    <h2>実施上の注意</h2>
+    <ul>
+      <li>痛みが出ない範囲で、反動をつけずゆっくり行う</li>
+      <li>呼吸を止めない（力を入れるときに吐く）</li>
+      <li>腰を反らせたり、ひねりすぎたりして代償しない</li>
+      <li>痛みが強い・増える場合は中止し、医師・理学療法士に相談する</li>
+    </ul>
+  </section>
+
+  <footer>
+    出典：日経Gooday「『股関節の痛み』治療の選択肢は？ 予防に最適な運動は？」（宇都宮啓氏インタビュー）／ヨガジャーナルオンライン 宇都宮啓氏監修記事／医療機関・研究機関の医師紹介ページ／PR TIMES 書籍発売告知。
+    経歴・所属は掲載時期により異なる場合があります。写真の動作説明は資料作成者の解釈を含みます。詳細は宇都宮先生の著書・YouTubeでご確認ください。
+  </footer>
+</div>
+</body>
+</html>
