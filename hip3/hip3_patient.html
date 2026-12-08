@@ -83,6 +83,28 @@
   .caution h2::before { background: #e08a2e; }
   .caution ul { columns: 2; column-gap: 5mm; }
   footer { margin-top: auto; font-size: 6.4pt; color: #7a8292; line-height: 1.4; }
+
+  /* ---- 白黒印刷向け ---- */
+  body { color: #000; }
+  header { border-bottom: 2px solid #000; }
+  header h1, header p.lead, .box h2, .concept .key, .trio b { color: #000; }
+  header h1 small, .profile .name span, figcaption, footer { color: #444; }
+  .box h2::before, .caution h2::before { background: #000; }
+  .box, .ex { border-color: #888; }
+  .profile .lbl, .txt h4 { color: #000; }
+  .profile li::before, .concept li::before, .caution li::before, .txt ul.aim li::before { color: #000; }
+  .concept { background: #f2f2f2; border-color: #888; }
+  .trio div { border-color: #888; }
+  .caution { background: #fff; border-color: #888; }
+  .ex-head { background: #fff; color: #000; border-bottom: 1.5px solid #000; }
+  .ex-head .no { background: #000; color: #fff; }
+  .ex-head .en { color: #444; opacity: 1; }
+  .ex-head .theme { background: #fff; color: #000; border: 1px solid #000; }
+  .ex-head .reps { color: #000; opacity: 1; }
+  .txt h4 { border-left: 1mm solid #000; padding-left: 1.2mm; }
+  figure .step { background: #000; }
+  header .tag { color: #000; }
+  header .tag b { background: #fff; color: #000; border: 1px solid #000; }
 </style>
 </head>
 <body>
@@ -93,7 +115,6 @@
       <h1>HIP3<small>ヒップスリー</small></h1>
       <p class="lead">股関節を「鍛える」より「本来あるべき位置で安定させる」── 3つの基本エクササイズ</p>
     </div>
-    <div class="tag"><b>セルフエクササイズ資料</b><br>股関節痛・腰痛のある方の<br>インナーマッスル強化に</div>
   </header>
 
   <section class="top">
